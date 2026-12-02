@@ -1,0 +1,6 @@
+.kar .wp-block-columns { display:flex; gap:1.6rem; flex-wrap:wrap; }
+.kar .wp-block-column { flex:1 1 220px; }
+.kar .kar-contact-form > p + a { margin-top:.8rem; }
+.kar .kar-date-banner { grid-column:1/-1; }
+
+.kar .kar-demo-banner {padding:.6rem 1rem;background:#eee3cf;color:#342617;font:750 .875rem/1.45 "Kar Manrope",Arial,sans-serif;text-align:center;}

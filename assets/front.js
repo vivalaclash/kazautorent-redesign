@@ -124,6 +124,7 @@
     });
   }
   renderSelection();
+  document.addEventListener("kar:cards", renderSelection);
 
   document.addEventListener("click", (event) => {
     const button = event.target.closest("[data-pick]");

@@ -11,13 +11,8 @@
     element.hidden = !message;
   }
 
-  async function getQuote({ car, start, end, pickup }, signal) {
-    const url = new URL(karReservation.endpoint);
-    for (const [key, value] of Object.entries({ car, start, end, pickup })) url.searchParams.set(key, value);
-    const response = await fetch(url.href, { signal, headers: { Accept: "application/json" } });
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.message || "Не удалось рассчитать стоимость.");
-    return data;
+  async function getQuote(values, signal) {
+    return window.karPublicQuote(values, signal);
   }
 
   function paintQuote(root, data) {
@@ -98,7 +93,6 @@
   const whatsapp = form.querySelector("[data-send-whatsapp]");
   let step = 0;
   let quoteRequest;
-  let sendLocked = false;
 
   function updateCars() {
     const previous = car.value;
@@ -216,17 +210,10 @@
       status(notice, "");
     } catch {
       if (controller.signal.aborted) return;
-      status(notice, "Не удалось проверить тариф. Менеджер уточнит стоимость по вашей заявке.");
+      status(notice, "Тариф недоступен. Проверьте даты и попробуйте снова.");
     }
-    const message = ["Здравствуйте! Хочу оставить заявку на аренду автомобиля."]
-      .concat(lines.map(([label, value]) => label + ": " + value));
-    if (estimate?.rental !== undefined && estimate.rental !== null) message.push("Расчёт аренды: " + price(estimate.rental));
-    if (estimate?.deposit !== undefined && estimate.deposit !== null) message.push("Залог отдельно: " + price(estimate.deposit));
-    const url = new URL("https://wa.me/" + cityOption.dataset.whatsapp);
-    url.searchParams.set("text", message.join("\n"));
-    whatsapp.href = url.href;
-    whatsapp.target = "_blank";
-    whatsapp.rel = "noopener noreferrer";
+    whatsapp.href = "#demo-version";
+    whatsapp.textContent = "Показать статус примера";
     whatsapp.hidden = false;
   }
 
@@ -246,19 +233,8 @@
     advance();
   });
   whatsapp.addEventListener("click", (event) => {
-    if (sendLocked) {
-      event.preventDefault();
-      return;
-    }
-    sendLocked = true;
-    window.setTimeout(() => {
-      whatsapp.setAttribute("aria-disabled", "true");
-      status(notice, "Чтобы передать заявку, нажмите «Отправить» в чате WhatsApp.");
-    }, 0);
-    window.setTimeout(() => {
-      sendLocked = false;
-      whatsapp.removeAttribute("aria-disabled");
-    }, 4000);
+    event.preventDefault();
+    status(notice, "Пример заявки сформирован. Данные не отправлены.");
   });
 
   updateCars();
