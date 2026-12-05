@@ -28,7 +28,7 @@ $view = kar_view();
 </header>
 <main id="kar-main" class="kar-main">
     <?php
-    $templates = ['home', 'catalog', 'product', 'booking', 'contacts', 'terms', 'archive', 'editorial', 'search', 'missing', 'saved', 'compare', 'privacy'];
+    $templates = ['home', 'catalog', 'product', 'booking', 'contacts', 'terms', 'archive', 'editorial', 'search', 'missing', 'saved', 'compare', 'privacy', 'showroom'];
     if (in_array($view, $templates, true)) {
         $file = in_array($view, ['saved', 'compare'], true) ? 'selection' : $view;
         require KAR_DIR . 'views/' . $file . '.php';

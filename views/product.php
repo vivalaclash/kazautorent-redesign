@@ -19,10 +19,17 @@ $gear_reference = kar_transmission_reference($car);
 $features = $car->get_short_description();
 $description = $car->get_description();
 WC()->structured_data->generate_product_data($car);
+$model = kar3d_product_model($id);
 ?>
 <div class="kar-wrap kar-product">
     <nav class="kar-crumb" aria-label="Путь к странице"><a href="<?php echo esc_url(home_url('/')); ?>">Главная</a><span aria-hidden="true">/</span><a href="<?php echo esc_url(kar_catalog_url()); ?>">Автопарк</a><span aria-hidden="true">/</span><a href="<?php echo esc_url(kar_city_url($row['city'])); ?>"><?php echo esc_html($city['name']); ?></a></nav>
     <div class="kar-product-head"><div><p class="kar-kicker"><?php echo esc_html($city['name'] . ($row['year'] ? ' · ' . $row['year'] : '')); ?></p><h1><?php echo esc_html($row['title']); ?></h1></div><div class="kar-product-pick"><?php kar_selection_buttons($id); ?></div></div>
+    <?php if ($model) : ?>
+        <details class="kar-product-3d">
+            <summary>3D-обзор</summary>
+            <div class="kar-showroom-body"><?php kar3d_viewer('product', 'vehicle-' . $id, $model['poster']); ?></div>
+        </details>
+    <?php endif; ?>
     <div class="kar-product-layout">
         <div>
             <?php if ($images) : ?>

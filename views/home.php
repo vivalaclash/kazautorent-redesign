@@ -22,22 +22,18 @@ $faq = [
     'Можно выехать в другой регион?' => 'Выезд за пределы территории аренды согласуется индивидуально. Уточните маршрут у менеджера до поездки.',
 ];
 ?>
-<section class="kar-hero">
-    <picture class="kar-hero-photo">
-        <source media="(max-width: 650px)" srcset="<?php echo esc_url(KAR_URL . 'assets/hero-mobile.webp'); ?>">
-        <img src="<?php echo esc_url(KAR_URL . 'assets/hero.webp'); ?>" alt="" width="1536" height="1024" fetchpriority="high" decoding="async">
-    </picture>
-    <div class="kar-wrap kar-hero-inner">
-        <div class="kar-hero-copy">
-            <p class="kar-kicker">Аренда автомобилей в Казахстане</p>
-            <h1>Автомобиль <br>для вашего <br><em>маршрута.</em></h1>
-            <p class="kar-hero-text">Аренда авто в Алматы, Астане и Таразе. От городских седанов до премиальных внедорожников.</p>
-            <div class="kar-actions">
-                <a class="kar-button kar-button-gold" href="<?php echo esc_url(kar_catalog_url()); ?>">Смотреть автопарк</a>
-                <a class="kar-button kar-button-lightline" href="<?php echo esc_url(home_url('/kontakty/')); ?>">Связаться с нами</a>
-            </div>
+<?php $hero_key = kar3d_hero_key(); $hero_model = $hero_key === 'crossover' ? null : kar3d_product_model((int) substr($hero_key, 8)); ?>
+<section class="kar-studio-hero" aria-labelledby="kar-hero-title">
+    <div class="kar-wrap"><div class="kar-studio-copy">
+        <p class="kar-studio-kicker">KazAutoRent · Казахстан</p>
+        <h1 id="kar-hero-title">Аренда<br><em>с характером.</em></h1>
+        <p>Автомобили в Алматы, Астане и Таразе. Выберите свой маршрут и рассчитайте аренду.</p>
+        <div class="kar-actions">
+            <a class="kar-button kar-button-gold" href="<?php echo esc_url(kar_catalog_url()); ?>">Смотреть автопарк</a>
+            <a class="kar-button kar-button-lightline" href="<?php echo esc_url(kar3d_showroom_url()); ?>">Виртуальный автосалон</a>
         </div>
-    </div>
+    </div></div>
+    <?php kar3d_viewer('hero', $hero_key, $hero_model['poster'] ?? KAR_URL . 'assets/hero.webp'); ?>
 </section>
 <div class="kar-wrap kar-search-wrap">
     <form class="kar-search-panel" action="<?php echo esc_url(kar_catalog_url()); ?>" method="get" data-date-range>
@@ -48,6 +44,7 @@ $faq = [
         <button class="kar-button kar-button-dark">Найти авто</button>
     </form>
 </div>
+<?php kar3d_story(); ?>
 <section class="kar-section">
     <div class="kar-wrap">
         <div class="kar-section-head"><div><p class="kar-kicker">Автопарк</p><h2>Выберите свой автомобиль</h2></div><a class="kar-text-link" href="<?php echo esc_url(kar_catalog_url()); ?>">Весь автопарк</a></div>

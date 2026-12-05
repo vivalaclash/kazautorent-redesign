@@ -4,6 +4,7 @@ defined('ABSPATH') || exit;
 function kar_nav() {
     return [
         ['Автопарк', kar_catalog_url(), ['catalog', 'product']],
+        ['3D-автосалон', kar3d_showroom_url(), ['showroom']],
         ['Условия', kar_terms_url(), ['terms']],
         ['Контакты', home_url('/kontakty/'), ['contacts']],
         ['Блог', home_url('/blog/'), ['archive', 'editorial']],

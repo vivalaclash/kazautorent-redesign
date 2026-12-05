@@ -2,8 +2,8 @@
 /**
  * Plugin Name: KazAutoRent Redesign
  * Description: Интерфейс аренды для каталога KazAutoRent на WooCommerce.
- * Version: 1.0.0
- * Requires at least: 6.4
+ * Version: 1.1.0
+ * Requires at least: 6.5
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
  * Author: KazAutoRent
@@ -13,10 +13,12 @@ defined('ABSPATH') || exit;
 
 define('KAR_DIR', plugin_dir_path(__FILE__));
 define('KAR_URL', plugin_dir_url(__FILE__));
-define('KAR_VERSION', '1.0.0');
+define('KAR_VERSION', '1.1.0');
 
 require KAR_DIR . 'fleet.php';
 require KAR_DIR . 'render.php';
+require KAR_DIR . 'showroom.php';
+require KAR_DIR . 'showroom-admin.php';
 
 add_filter('template_include', static function ($template) {
     return kar_view() ? KAR_DIR . 'views/layout.php' : $template;
@@ -50,7 +52,7 @@ add_action('wp_enqueue_scripts', static function () {
 }, PHP_INT_MAX);
 
 add_filter('document_title_parts', static function ($parts) {
-    $titles = ['booking' => 'Заявка на аренду', 'saved' => 'Избранное', 'compare' => 'Сравнение автомобилей', 'privacy' => 'Обработка данных'];
+    $titles = ['booking' => 'Заявка на аренду', 'saved' => 'Избранное', 'compare' => 'Сравнение автомобилей', 'privacy' => 'Обработка данных', 'showroom' => 'Виртуальный автосалон'];
     if (isset($titles[kar_view()])) {
         $parts['title'] = $titles[kar_view()];
     }
@@ -80,7 +82,7 @@ add_action('wp_head', static function () {
     $description = is_singular() ? wp_strip_all_tags(get_the_excerpt(get_queried_object_id())) : '';
     $description = $description ?: 'Аренда автомобилей в Алматы, Астане и Таразе. Автопарк, условия аренды и заявка менеджеру.';
     $description = wp_trim_words($description, 26, '…');
-    $url = is_singular() ? get_permalink() : (is_tax() ? get_term_link(get_queried_object()) : get_pagenum_link());
+    $url = $view === 'showroom' ? kar3d_showroom_url() : (is_singular() ? get_permalink() : (is_tax() ? get_term_link(get_queried_object()) : get_pagenum_link()));
     if (is_wp_error($url)) {
         $url = home_url('/');
     }
@@ -96,7 +98,7 @@ add_action('wp_head', static function () {
 }, 5);
 
 add_filter('redirect_canonical', static function ($redirect) {
-    if (is_front_page() && in_array(kar_param('kar_view'), ['booking', 'saved', 'compare', 'privacy'], true)) {
+    if (is_front_page() && in_array(kar_param('kar_view'), ['booking', 'saved', 'compare', 'privacy', 'showroom'], true)) {
         return false;
     }
     return $redirect;

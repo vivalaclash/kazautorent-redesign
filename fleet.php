@@ -19,7 +19,7 @@ function kar_view() {
     }
     if (is_front_page()) {
         $aux = kar_param('kar_view');
-        return in_array($aux, ['booking', 'saved', 'compare', 'privacy'], true) ? $aux : 'home';
+        return in_array($aux, ['booking', 'saved', 'compare', 'privacy', 'showroom'], true) ? $aux : 'home';
     }
     if (is_cart() || is_checkout() || is_account_page()) {
         return '';
