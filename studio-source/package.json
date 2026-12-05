@@ -1,0 +1,1 @@
+{"name":"kazautorent-showroom-build","private":true,"type":"module","scripts":{"build":"esbuild player.js --bundle --format=esm --minify --legal-comments=external --outfile=../assets/showroom-player.js"},"dependencies":{"three":"0.180.0"},"devDependencies":{"esbuild":"0.25.0"}}

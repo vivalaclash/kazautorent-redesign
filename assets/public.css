@@ -1,3 +1,4 @@
+@import url("./showroom.css");
 .kar .wp-block-columns { display:flex; gap:1.6rem; flex-wrap:wrap; }
 .kar .wp-block-column { flex:1 1 220px; }
 .kar .kar-contact-form > p + a { margin-top:.8rem; }

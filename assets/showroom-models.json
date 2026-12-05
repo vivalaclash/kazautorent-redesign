@@ -1,0 +1,48 @@
+{
+  "hero": "crossover",
+  "order": ["crossover", "spectral"],
+  "vehicles": {},
+  "models": {
+    "crossover": {
+      "file": "models/crossover.glb",
+      "poster": "models/crossover.webp",
+      "name": "Charcoal Crossover",
+      "description": "Концепт пятидверного кроссовера с графитовым кузовом. Выберите ракурс, чтобы рассмотреть оптику, диски и остекление.",
+      "source": "https://www.innerscene.com/tools/library/3d-parts/charcoal-five-door-crossover-suv-a1996830",
+      "author": "Innerscene",
+      "license": "CC0 1.0",
+      "rotation": 90,
+      "maxBytes": 1100000,
+      "hotspots": [
+        {"id":"optics","position":[0.72,1.03,2.16],"normal":[0.15,0,1],"label":"Передняя оптика","description":"Узкий световой блок и рельеф переднего бампера концепта."},
+        {"id":"wheel","position":[1.10,0.44,1.43],"normal":[1,0,0],"label":"Колесо","description":"Многоспицевый диск и рисунок боковины в модели."},
+        {"id":"cabin","position":[0.83,1.47,0.35],"normal":[1,0.3,0],"label":"Остекление","description":"Линия остекления и переход крыши в заднюю стойку."}
+      ]
+    },
+    "spectral": {
+      "file": "models/spectral.glb",
+      "poster": "models/spectral.webp",
+      "name": "Spectral GT RS",
+      "description": "Спортивный концепт с детализированным кокпитом. Авторские анимации модели позволяют открыть двери и капот, повернуть колёса и включить свет.",
+      "source": "https://github.com/JaronKBragg7337/spectral-gt-rs",
+      "author": "Jaron K. Bragg",
+      "license": "CC0 1.0",
+      "rotation": -90,
+      "maxBytes": 950000,
+      "clips": {
+        "doors": "Doors_PingPong",
+        "hood": "Hood_Service_PingPong",
+        "steering": "Steering_Input_PingPong"
+      },
+      "lampMaterials": ["Headlamp White","Ice Blue Emission","Tail Lamp Red"],
+      "cockpit": {"position":[-0.31,1.12,-0.39],"target":[-0.11,0.90,0.80]},
+      "hotspots": [
+        {"id":"optics","position":[0.61,0.7,2.20],"normal":[0,0,1],"label":"Фары","description":"Световые элементы модели можно включить на панели управления."},
+        {"id":"wheel","position":[1.01,0.39,1.26],"normal":[1,0,0],"label":"Диск и тормоза","description":"Модель включает отдельные спицы, тормозной диск и суппорт."},
+        {"id":"cabin","position":[0.51,1.12,-0.22],"normal":[1,0.38,0],"label":"Кокпит","description":"Нажмите «Двери», чтобы рассмотреть кресла, руль и центральную консоль."}
+      ]
+    }
+  }
+}
+
+

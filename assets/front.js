@@ -222,3 +222,5 @@
   });
 })();
 
+
+if (document.currentScript?.src) import(new URL("./motion-lite.js", document.currentScript.src).href).catch(() => {});
